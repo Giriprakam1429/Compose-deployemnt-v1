@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Vault — Your files</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">C</span> Cloud Vault</a>
+    <button id="logout" class="secondary" hidden>Sign out</button>
+  </header>
+  <main>
+    <section id="auth" class="auth-layout">
+      <div class="intro">
+        <span class="eyebrow">PRIVATE FILE STORAGE</span>
+        <h1>Your files, in one place.</h1>
+        <p>Create an account and securely store your documents, photos and other files in your cloud workspace.</p>
+        <div class="features">
+          <div><span><strong>Personal account</strong><small>Your profile and file records in Aurora.</small></span></div>
+          <div><span><strong>Cloud storage</strong><small>Your uploaded files in Amazon S3.</small></span></div>
+        </div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="tabs">
+          <button id="login-tab" class="active" type="button">Sign in</button>
+          <button id="register-tab" type="button">Create account</button>
+        </div>
+        <h2 id="auth-title">Welcome back</h2>
+        <form id="auth-form">
+          <label id="name-field" hidden>Full name<input id="name" autocomplete="name" maxlength="100" placeholder="Your name"></label>
+          <label>Email address<input id="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+          <label>Password<input id="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" required></label>
+          <button class="primary" id="auth-submit" type="submit" disabled>Sign in</button>
+        </form>
+      </div>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="welcome">Your files</h1><p id="user-email" class="muted"></p></div>
+        <div class="storage"><span class="dot"></span> Amazon S3 storage</div>
+      </div>
+      <div class="metrics">
+        <div class="panel metric"><span>Uploaded files</span><strong id="file-count">0</strong></div>
+        <div class="panel metric"><span>Total uploaded size</span><strong id="total-size">0 B</strong></div>
+      </div>
+      <div class="panel upload-panel">
+        <div><h2>Upload a file</h2><p class="muted">Choose any file up to 10 MiB.</p></div>
+        <form id="upload-form">
+          <input id="file-input" type="file" required aria-label="Choose file">
+          <button class="primary" id="upload-submit" type="submit">Upload file</button>
+        </form>
+      </div>
+      <section class="panel files-panel">
+        <div class="files-heading"><h2>My files</h2><button id="refresh" class="secondary">Refresh</button></div>
+        <p id="empty" class="muted">No files yet. Upload your first file above.</p>
+        <div class="table-wrap"><table id="file-table" hidden>
+          <thead><tr><th>File name</th><th>Size</th><th>Uploaded</th><th></th></tr></thead>
+          <tbody id="file-list"></tbody>
+        </table></div>
+      </section>
+    </section>
+    <p id="message" role="status" aria-live="polite" hidden></p>
+  </main>
+  <footer>Cloud Vault <span>·</span> Personal file workspace</footer>
+</body>
+</html>
